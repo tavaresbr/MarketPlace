@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MarketPlace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">🛒</span>
+            <span class="sidebar-title">Admin<span class="highlight">Panel</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="navigateAdmin('dashboard')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('users')">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Usuários</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('sellers')">
+                <span class="nav-icon">🏪</span>
+                <span class="nav-text">Vendedores</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('products')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Produtos</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('orders')">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Pedidos</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('finances')">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Financeiro</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('categories')">
+                <span class="nav-icon">🏷️</span>
+                <span class="nav-text">Categorias</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('reviews')">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-text">Avaliações</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('support')">
+                <span class="nav-icon">🎫</span>
+                <span class="nav-text">Suporte</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('reports')">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Relatórios</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateAdmin('settings')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Configurações</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Ir para Loja</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="header-search">
+                <input type="text" placeholder="Buscar..." id="globalSearch">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="header-actions">
+                <button class="header-btn notification-btn" id="notificationBtn">
+                    🔔
+                    <span class="notification-badge">5</span>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info">
+                        <span class="admin-name">Admin</span>
+                        <span class="admin-role">Administrador</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content" id="adminContent">
+            <!-- Conteúdo dinâmico -->
+        </div>
+    </main>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notificações</h3>
+            <button onclick="clearNotifications()">Limpar todas</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <!-- Notificações dinâmicas -->
+        </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent">
+            <!-- Conteúdo do modal -->
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+
+</html>

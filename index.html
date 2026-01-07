@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MarketPlace - Sua loja virtual completa. Compre e venda produtos com segurança.">
+    <title>MarketPlace - Compre e Venda Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" onclick="navigate('home')">
+                <span class="logo-icon">🛒</span>
+                <span class="logo-text">Market<span class="logo-highlight">Place</span></span>
+            </a>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Buscar produtos, marcas e muito mais...">
+                <button class="search-btn" onclick="searchProducts()">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="header-nav">
+                <div class="nav-user" id="navUser">
+                    <!-- Conteúdo dinâmico baseado no login -->
+                </div>
+                <a href="#" class="nav-cart" onclick="openCartDrawer()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </nav>
+        </div>
+
+        <nav class="categories-nav">
+            <div class="categories-container">
+                <a href="#" class="category-link" onclick="filterByCategory('all')">Todos</a>
+                <a href="#" class="category-link" onclick="filterByCategory('electronics')">Eletrônicos</a>
+                <a href="#" class="category-link" onclick="filterByCategory('fashion')">Moda</a>
+                <a href="#" class="category-link" onclick="filterByCategory('home')">Casa</a>
+                <a href="#" class="category-link" onclick="filterByCategory('sports')">Esportes</a>
+                <a href="#" class="category-link" onclick="filterByCategory('toys')">Brinquedos</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Conteúdo dinâmico será renderizado aqui -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Sobre</h4>
+                <a href="#" onclick="navigate('about'); return false;">Quem somos</a>
+                <a href="#" onclick="navigate('terms'); return false;">Termos de uso</a>
+                <a href="#" onclick="navigate('privacy'); return false;">Privacidade</a>
+            </div>
+            <div class="footer-section">
+                <h4>Ajuda</h4>
+                <a href="#" onclick="navigate('help'); return false;">Central de ajuda</a>
+                <a href="#" onclick="navigate('how-to-buy'); return false;">Como comprar</a>
+                <a href="#" onclick="navigate('how-to-sell'); return false;">Como vender</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <a href="#" onclick="navigate('contact'); return false;">Fale conosco</a>
+                <a href="#" onclick="navigate('social'); return false;">Redes sociais</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MarketPlace. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2 class="modal-title">Entrar</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" required placeholder="Sua senha">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+            </form>
+            <p class="modal-footer-text">
+                Não tem conta? <a href="#" onclick="switchToRegister()">Cadastre-se</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            <h2 class="modal-title">Criar Conta</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Nome completo</label>
+                    <input type="text" id="registerName" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-mail</label>
+                    <input type="email" id="registerEmail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <input type="password" id="registerPassword" required minlength="6"
+                        placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmar senha</label>
+                    <input type="password" id="registerConfirmPassword" required placeholder="Repita a senha">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Criar conta</button>
+            </form>
+            <p class="modal-footer-text">
+                Já tem conta? <a href="#" onclick="switchToLogin()">Entrar</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal de Produto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" onclick="closeModal('productModal')">&times;</button>
+            <h2 class="modal-title" id="productModalTitle">Novo Produto</h2>
+            <form id="productForm" onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="productId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Nome do produto</label>
+                        <input type="text" id="productName" required placeholder="Ex: iPhone 15 Pro">
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Preço (R$)</label>
+                        <input type="number" id="productPrice" required min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productCategory">Categoria</label>
+                        <select id="productCategory" required>
+                            <option value="">Selecione...</option>
+                            <option value="electronics">Eletrônicos</option>
+                            <option value="fashion">Moda</option>
+                            <option value="home">Casa</option>
+                            <option value="sports">Esportes</option>
+                            <option value="toys">Brinquedos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock">Quantidade</label>
+                        <input type="number" id="productStock" required min="1" placeholder="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descrição</label>
+                    <textarea id="productDescription" rows="4" required
+                        placeholder="Descreva seu produto..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">URL da imagem</label>
+                    <input type="url" id="productImage" placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Salvar Produto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="closeCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Minha Sacola</h3>
+            <button class="cart-drawer-close" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-drawer-content" id="cartDrawerContent">
+            <!-- Conteúdo dinâmico do carrinho -->
+        </div>
+        <div class="cart-drawer-footer" id="cartDrawerFooter">
+            <!-- Resumo e botões -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="products.js"></script>
+    <script type="module" src="cart.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
